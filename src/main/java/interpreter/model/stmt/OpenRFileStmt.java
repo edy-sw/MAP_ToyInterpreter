@@ -9,10 +9,11 @@ import interpreter.model.value.StringValue;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public record OpenRFileStmt(IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         // S8: evaluate exp -> must be a StringValue`
         if (!(exp.eval(state.getSymTable(), state.getHeap()) instanceof StringValue fileName)) {
             throw new StatementException("openRFile: expression " + exp + " is not a string");
@@ -31,7 +32,7 @@ public record OpenRFileStmt(IExp exp) implements IStmt {
             throw new StatementException("openRFile: cannot open " + fileName + ": " + e.getMessage());
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
