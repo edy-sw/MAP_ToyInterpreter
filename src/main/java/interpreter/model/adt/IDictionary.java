@@ -10,4 +10,5 @@ public interface IDictionary<K, V> {
     void update(K key, V value) throws ADTException;
     void remove(K key) throws ADTException;  // new: missing key -> ADTException
     Map<K, V> toMap();                        // new: a read-only copy (Map.copyOf)
+    IDictionary<K, V> copy();                 // new: a new dictionary with the same entries
 }

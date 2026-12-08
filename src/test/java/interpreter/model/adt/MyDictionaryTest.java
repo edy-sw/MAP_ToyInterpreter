@@ -37,4 +37,19 @@ class MyDictionaryTest {
     void updateMissingKeyThrows() {
         assertThrows(ADTException.class, () -> dict.update("nonexistent", 50));
     }
+
+    @Test
+    void copyCreatesIndependentDictionaryWithSameEntries() throws ADTException {
+        dict.put("a", 100);
+        IDictionary<String, Integer> copy = dict.copy();
+
+        assertNotSame(dict, copy);
+        assertEquals(100, copy.lookup("a"));
+
+        copy.update("a", 200);
+        copy.put("b", 300);
+
+        assertEquals(100, dict.lookup("a"));
+        assertFalse(dict.isDefined("b"));
+    }
 }
