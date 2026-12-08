@@ -44,4 +44,23 @@ class GarbageCollectorTest {
 
         assertEquals(Set.of(2, 3), kept.keySet());
     }
+
+    @Test
+    void keepsLocationReachableOnlyFromChildThreadSymTable() {
+        List<IValue> parentSymTable = List.of(new IntValue(10));
+        List<IValue> childSymTable = List.of(new RefValue(1, new IntType()));
+        Map<Integer, IValue> sharedHeap = Map.of(
+                1, new IntValue(42),
+                2, new IntValue(99)
+        );
+
+        List<IValue> allSymTableValues = List.of(parentSymTable, childSymTable).stream()
+                .flatMap(List::stream)
+                .toList();
+        Set<Integer> roots = GarbageCollector.getAddrFromSymTable(allSymTableValues);
+        Map<Integer, IValue> kept = GarbageCollector.safeGarbageCollector(roots, sharedHeap);
+
+        assertEquals(Set.of(1), kept.keySet());
+        assertEquals(new IntValue(42), kept.get(1));
+    }
 }

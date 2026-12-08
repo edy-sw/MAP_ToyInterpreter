@@ -27,16 +27,16 @@ class WhileStmtTest {
     @TempDir
     Path tempDir;
 
-    private PrgState runProgram(IStmt program) throws MyException {
+    private PrgState runProgram(IStmt program) throws MyException, InterruptedException {
         PrgState state = PrgState.of(program);
         IRepository repo = new Repository(state, tempDir.resolve("test.log").toString());
-        Controller controller = new Controller(repo);
+        Controller controller = new Controller(repo, false);
         controller.allStep();
         return state;
     }
 
     @Test
-    void loopRunsZeroTimesWhenConditionInitiallyFalse() throws MyException {
+    void loopRunsZeroTimesWhenConditionInitiallyFalse() throws MyException, InterruptedException {
         // int v; v = 0; while (v > 0) { print(v); v = v - 1; }
         IStmt program = new CompStmt(
                 new VarDeclStmt("v", new IntType()),
@@ -57,7 +57,7 @@ class WhileStmtTest {
     }
 
     @Test
-    void loopRunsOnceAndMultipleTimes() throws MyException {
+    void loopRunsOnceAndMultipleTimes() throws MyException, InterruptedException {
         // int v; v = 1; while (v > 0) { print(v); v = v - 1; }
         IStmt onceProgram = new CompStmt(
                 new VarDeclStmt("v", new IntType()),

@@ -23,15 +23,15 @@ class ControllerA4Test {
     @TempDir
     Path tempDir;
 
-    private List<IValue> runAndGetOut(IStmt program, String logName) throws MyException {
+    private List<IValue> runAndGetOut(IStmt program, String logName) throws MyException, InterruptedException {
         PrgState state = PrgState.of(program);
-        Controller controller = new Controller(new Repository(state, tempDir.resolve(logName).toString()));
+        Controller controller = new Controller(new Repository(state, tempDir.resolve(logName).toString()), false);
         controller.allStep();
         return state.getOut().toList();
     }
 
     @Test
-    void ex6PrintsAllocatedReferences() throws MyException {
+    void ex6PrintsAllocatedReferences() throws MyException, InterruptedException {
         assertEquals(
                 List.of(new RefValue(1, new IntType()), new RefValue(2, new RefType(new IntType()))),
                 runAndGetOut(Examples.EX6, "log6.txt")
@@ -39,7 +39,7 @@ class ControllerA4Test {
     }
 
     @Test
-    void ex7DereferencesNestedHeapValues() throws MyException {
+    void ex7DereferencesNestedHeapValues() throws MyException, InterruptedException {
         assertEquals(
                 List.of(new IntValue(20), new IntValue(25)),
                 runAndGetOut(Examples.EX7, "log7.txt")
@@ -47,7 +47,7 @@ class ControllerA4Test {
     }
 
     @Test
-    void ex8WritesAndReadsUpdatedHeapValue() throws MyException {
+    void ex8WritesAndReadsUpdatedHeapValue() throws MyException, InterruptedException {
         assertEquals(
                 List.of(new IntValue(20), new IntValue(35)),
                 runAndGetOut(Examples.EX8, "log8.txt")
@@ -55,7 +55,7 @@ class ControllerA4Test {
     }
 
     @Test
-    void ex9PreservesIndirectlyReachableAddressWithSafeGC() throws MyException {
+    void ex9PreservesIndirectlyReachableAddressWithSafeGC() throws MyException, InterruptedException {
         assertEquals(
                 List.of(new IntValue(20)),
                 runAndGetOut(Examples.EX9, "log9.txt")
@@ -63,7 +63,7 @@ class ControllerA4Test {
     }
 
     @Test
-    void ex10CountsDownWithWhileLoop() throws MyException {
+    void ex10CountsDownWithWhileLoop() throws MyException, InterruptedException {
         assertEquals(
                 List.of(new IntValue(4), new IntValue(3), new IntValue(2), new IntValue(1), new IntValue(0)),
                 runAndGetOut(Examples.EX10, "log10.txt")

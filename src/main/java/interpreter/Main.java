@@ -43,6 +43,9 @@ public class Main {
         var c10 = new Controller(new Repository(PrgState.of(Examples.EX10), "log10.txt"), false);
         menu.addCommand(new RunExampleCommand("10", Examples.EX10.toString(), c10));
 
+        var c11 = new Controller(new Repository(PrgState.of(Examples.EX11), "log11.txt"), false);
+        menu.addCommand(new RunExampleCommand("11", Examples.EX11.toString(), c11));
+
         menu.show();
     }
 }
